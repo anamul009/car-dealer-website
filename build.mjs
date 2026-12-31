@@ -22,14 +22,14 @@ const mark = `<svg viewBox="248 60 520 520"><rect x="248" y="60" width="520" hei
 const nb = v => v.replace(/(\d[\d-]*)$/, '<span class="nb">$1</span>');
 const tel = n => `<a href="tel:${esc(n.replace(/-/g, ''))}">${esc(n)}</a>`;
 const mail = n => `<a href="mailto:${esc(n)}">${esc(n)}</a>`;
-const brand = `<a class="brand" href="index.html" aria-label="${esc(C.name.en)}"><img src="${esc(C.logo)}" alt=""><span><b>HUMER DIN</b><small>INTERNATIONAL CO., LTD.</small></span></a>`;
+const brand = `<a class="brand" href="index.html" aria-label="${esc(C.name.ja)}"><img src="${esc(C.logo)}" alt=""><span class="en"><b>HUMER DIN</b><small>INTERNATIONAL CO., LTD.</small></span><span class="ja" lang="ja"><small>株式会社</small><b>ホメールディーヌ<wbr>インターナショナル</b></span></a>`;
 const NAV = [['sell', 'Sell your car', '買取'], ['cars', 'Cars for sale', '販売車両'], ['parts', 'Parts and export', '部品・輸出'], ['company', 'Company', '会社概要']];
 
 const page = (file, title, jt, desc, body) => writeFileSync(at(`site/${file}.html`), `<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>${esc(`${jt}｜${C.name.en}`)}</title>
+<title>${esc(`${jt}｜${C.name.ja}`)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5b700">
@@ -50,7 +50,7 @@ ${body}
 <footer class="foot"><div class="in"><div class="g">
 <div>${brand}<p>${t('Used cars, trucks, heavy equipment and parts. Bought and sold in Japan, exported worldwide.', '中古車・事故車・トラック・重機の買取と販売、車両・部品の海外輸出。')}</p></div>
 <ul>${NAV.concat([['contact', 'Contact', 'お問い合わせ']]).map(([h, e, j]) => `<li><a href="${h}.html">${t(e, j)}</a></li>`).join('')}</ul>
-<div><p>${t('Office', '本社')}: ${t(C.address.en, nb(C.address.ja))}</p><p>TEL / FAX: ${tel(C.phone)}</p><p>${t('Factory', '工場')}: ${t(C.factory.address.en, nb(C.factory.address.ja))}</p><p>TEL: ${tel(C.factory.phone)}</p><p>${t('Email', 'メール')}: ${mail(C.email)}</p></div>
+<div><p>${t('Office', '本社')}: ${t(C.address.en, nb(C.address.ja))}</p><p>TEL / FAX: ${tel(C.phone)}</p><p>${t('Factory', '工場')}: ${t(C.factory.address.en, nb(C.factory.address.ja))}</p><p>TEL: ${tel(C.factory.phone)}</p><p>${t('Email', 'メール')}: ${mail(C.email)}</p><p>${t('Used goods dealer licence', '古物商許可番号')}: ${val(C.licenceUsedGoods)}</p></div>
 </div><small>© ${new Date().getFullYear()} ${name}</small></div></footer>
 <script src="site.js"></script>
 </body>
@@ -116,7 +116,7 @@ page('index', 'Used cars, damaged cars and parts from Japan', '中古車・事�
 </section>
 
 <section class="band"><div class="in"><h2>${t('What we do', '事業内容')}</h2><div class="svc">
-<a href="sell.html">${ph('towed', 'A red car with rear damage on a flatbed truck')}<h3>${t('Damaged car buying', '事故車・故障車の買取')}</h3><p>${t('Accident, flood, engine failure or simply not running. Send photos and we will tell you what it is worth.', '事故、水没、エンジン故障、不動車もご相談ください。写真をもとに査定します。')}</p></a>
+<a href="sell.html">${ph('towed', 'A red car with rear damage on a flatbed truck')}<h3>${t('Damaged car buying', '事故車・故障車の買取')}</h3><p>${t('Accident, flood, engine failure or simply not running. Send photos and we will tell you what it is worth. We also collect scrap cars.', '事故、水没、エンジン故障、不動車もご相談ください。写真をもとに査定します。廃車の引き取りも承ります。')}</p></a>
 <a href="cars.html">${ph('c-prado', 'A dark Toyota Land Cruiser Prado parked in Japan')}<h3>${t('Quality used cars and trucks', '良質中古車・トラックの売買')}</h3><p>${t('We buy and sell good cars, trucks and heavy equipment, ready for their next owner.', '状態の良い中古車、トラック、重機も買取・販売しています。')}</p></a>
 <a href="parts.html">${ph('engine', 'Close view of a car engine with gears and chain exposed')}<h3>${t('Used parts', '中古部品')}</h3><p>${t('Engines, body panels, lights and wheels removed from cars in Japan.', 'エンジン、外装、灯火類、ホイールなど、国内車両から取り外した部品。')}</p></a>
 <a href="parts.html#export">${ph('carrier', 'A car carrier ship at sea')}<h3>${t('Overseas export', '海外輸出')}</h3><p>${t('Whole cars, cut sections and parts, prepared and shipped from Japan.', '完成車、カット車両、部品を日本から世界へ。')}</p></a>
@@ -135,12 +135,13 @@ page('index', 'Used cars, damaged cars and parts from Japan', '中古車・事�
   ['Get paid', 'お支払い', 'We check the documents and complete payment.', '書類を確認のうえ、お支払いします。']])}</div></section>
 ${cta('Have a car to sell, or looking for one?', '売りたいクルマ、探しているクルマはありませんか？', btn('contact.html', 'Contact us', 'お問い合わせ', 'w'))}`);
 
-page('sell', 'Sell your car', '事故車・中古車の買取', '事故車、故障車、水没車、良質中古車、トラック、重機の買取。買取の流れと必要書類をご案内します。', `
+page('sell', 'Sell your car', '事故車・中古車の買取', '事故車、故障車、水没車、廃車、良質中古車、トラック、重機の買取・引き取り。買取の流れと必要書類をご案内します。', `
 ${head('Sell us your car, damaged or not', '事故車も良質車も、買い取ります', 'Before you pay to scrap it, ask us. Even a car that no longer moves can have value in its parts.', '廃車にする前にご相談ください。動かないクルマでも、部品に価値が残っていることがあります。', 'wreck-white', 'White car with front corner damage', btn('contact.html#sell-damaged', 'Sell a damaged car', '事故車を売る', 'w') + `<a class="txt" href="contact.html#sell-good">${t('Sell a good car', '良質車を売る')}</a>`)}
 <section class="band"><div class="in two"><div><h2>${t('What we buy', '買取対象')}</h2>${list([
   ['Accident damage', '事故車', 'Front, side or rear impact, including cars with airbags deployed.', '前後・側面の損傷、エアバッグ展開車も対象です。'],
   ['Mechanical failure', '故障車・不動車', 'Engine, gearbox or electrical faults, and cars that do not start.', 'エンジン、ミッション、電装系の故障や始動しない車両。'],
   ['Flood damage', '水没車', 'Tell us how high the water reached.', '浸水した高さをお知らせください。'],
+  ['Scrap cars', '廃車', 'We collect cars you no longer want.', '廃車、引き取ります。まずはご連絡ください。'],
   ['Old or high mileage', '低年式・過走行車', 'Including cars whose shaken inspection has expired.', '車検切れの車両もご相談ください。'],
   ['Good used cars', '良質な中古車', 'Everyday cars, SUVs, vans and sports cars in sound condition.', '乗用車、SUV、バン、スポーツカーなど。'],
   ['Trucks and heavy equipment', 'トラック・重機', 'Tell us the maker, model, year and hours or mileage.', 'メーカー、型式、年式、走行距離または稼働時間をお知らせください。']])}</div>${ph('pile', 'Stacked wrecked cars seen from above')}</div></section>
@@ -181,9 +182,9 @@ const both = (a, f) => t(`${a.en}<br>${f}`, `${nb(a.ja)}<br>${f}`);
 const office = both(C.address, `TEL / FAX: ${tel(C.phone)}`), factory = both(C.factory.address, `TEL: ${tel(C.factory.phone)}<br>FAX: ${esc(C.factory.fax)}`);
 const has = v => typeof v === 'string' ? v : v.ja || v.en;
 const rows = [['Company name', '会社名', name], ['Representative', '代表者', val(C.representative)], ['Established', '設立', has(C.established) && val(C.established)], ['Office', '本社', office], ['Factory', '工場', factory], ['Email', 'メール', mail(C.email)], ['Opening hours', '営業時間', has(C.hours) && val(C.hours)], ['Used goods dealer licence', '古物商許可番号', val(C.licenceUsedGoods)], ['Dismantling licence', '解体業許可番号', has(C.licenceDismantling) && val(C.licenceDismantling)]].filter(x => x[2]);
-page('company', 'Company', '会社概要', 'HUMER DIN INTERNATIONAL CO., LTD. の会社概要、事業内容、所在地。', `
+page('company', 'Company', '会社概要', '株式会社ホメールディーヌインターナショナルの会社概要、事業内容、所在地。', `
 ${head('A car business that wastes little', 'クルマの価値を、最後まで活かす', 'We trade in good cars and find a use for damaged ones, from our base in Kagawa, Japan.', '香川県丸亀市を拠点に、良質な中古車を次のオーナーへ。事故車の部品も、必要とする方へつなぎます。', 'tokyo-day', 'A wide city road in Japan lined with tall buildings')}
-<section class="band"><div class="in two"><div><h2>${t('Company profile', '会社概要')}</h2><p class="lead">${t('Business: buying, selling and exporting used cars, damaged cars, trucks, heavy equipment and parts.', '事業内容：中古車・事故車・トラック・重機の買取、販売および輸出、自動車部品の輸出。')}</p></div><table class="prof">${rows.map(([e, j, v]) => `<tr><th scope="row">${t(e, j)}</th><td>${v}</td></tr>`).join('')}</table></div></section>
+<section class="band"><div class="in two"><div><h2>${t('Company profile', '会社概要')}</h2><p class="lead">${t('Business: buying, selling and exporting used cars, damaged cars, trucks, heavy equipment and parts. Scrap car collection.', '事業内容：中古車・事故車・トラック・重機の販売、輸出、買取。廃車の引き取り。自動車部品の輸出。')}</p></div><table class="prof">${rows.map(([e, j, v]) => `<tr><th scope="row">${t(e, j)}</th><td>${v}</td></tr>`).join('')}</table></div></section>
 <div class="full">${img('workshop', 'A mechanic working under the bonnet of a car in a bright workshop')}</div>
 <section class="band stone"><div class="in"><h2>${t('How we work', '私たちの姿勢')}</h2>${steps([
   ['Say what is wrong', '状態を正直に', 'Damage is described and photographed before you buy.', '損傷は写真と説明で、ご購入前にお伝えします。'],

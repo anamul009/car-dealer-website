@@ -1,20 +1,41 @@
 {
-  "name": { "en": "HUMER DIN INTERNATIONAL CO., LTD.", "ja": "HUMER DIN INTERNATIONAL CO., LTD." },
+  "name": {
+    "en": "HUMER DIN INTERNATIONAL CO., LTD.",
+    "ja": "株式会社ホメールディーヌインターナショナル"
+  },
   "logo": "img/logo.svg",
   "email": "h_din_international@yahoo.co.jp",
   "phone": "0877-35-8833",
   "fax": "0877-35-8833",
   "whatsapp": "",
-  "address": { "en": "2-3-16 Shinhama-cho, Marugame, Kagawa 763-0063, Japan", "ja": "〒763-0063 香川県丸亀市新浜町2-3-16" },
+  "address": {
+    "en": "2-3-16 Shinhama-cho, Marugame, Kagawa 763-0063, Japan",
+    "ja": "〒763-0063 香川県丸亀市新浜町2丁目3番16号"
+  },
   "factory": {
-    "address": { "en": "54-1 Oiage, Manno-cho, Nakatado-gun, Kagawa 769-0319, Japan", "ja": "〒769-0319 香川県仲多度郡まんのう町追上54-1" },
+    "address": {
+      "en": "54-1 Oiage, Manno-cho, Nakatado-gun, Kagawa 769-0319, Japan",
+      "ja": "〒769-0319 香川県仲多度郡まんのう町追上54-1"
+    },
     "phone": "0877-89-0895",
     "fax": "0877-89-0896"
   },
-  "hours": { "en": "", "ja": "" },
-  "representative": { "en": "Din-Umer-Danish, President", "ja": "代表取締役 Din-Umer-Danish" },
-  "established": { "en": "", "ja": "" },
-  "licenceUsedGoods": "",
+  "hours": {
+    "en": "",
+    "ja": ""
+  },
+  "representative": {
+    "en": "Din-Umer-Danish, President",
+    "ja": "代表取締役 ディーヌ・オマール"
+  },
+  "established": {
+    "en": "",
+    "ja": ""
+  },
+  "licenceUsedGoods": {
+    "en": "Kagawa Prefectural Public Safety Commission, No. 811110000798",
+    "ja": "香川県公安委員会 第811110000798号"
+  },
   "licenceDismantling": "",
   "formEndpoint": ""
 }
