@@ -42,6 +42,8 @@ $$('.flt button').forEach(x=>x.onclick=()=>{
   document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(go):go();
 });
 
+{const b=$(`.flt [data-f="${CSS.escape(location.hash.slice(1))}"]`);if(b)b.click()}
+
 // enquiry form
 const f=$('form');
 if(f){
