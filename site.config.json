@@ -1,0 +1,14 @@
+{
+  "name": { "en": "Company Name", "ja": "会社名" },
+  "logo": "",
+  "email": "",
+  "phone": "",
+  "whatsapp": "",
+  "address": { "en": "", "ja": "" },
+  "hours": { "en": "", "ja": "" },
+  "representative": { "en": "", "ja": "" },
+  "established": { "en": "", "ja": "" },
+  "licenceUsedGoods": "",
+  "licenceDismantling": "",
+  "formEndpoint": ""
+}
