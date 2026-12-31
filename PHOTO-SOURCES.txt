@@ -27,3 +27,9 @@ c-lc200w.jpg | https://images.unsplash.com/photo-1654688554491-69d21d38fb91 | a 
 c-lc60.jpg | https://images.unsplash.com/photo-1554841649-de947c4b954a | silver Toyota Land Cruiser parked on ground during daytime | 180KB
 c-86.jpg | https://images.unsplash.com/photo-1716687504189-9dd1179e834e | a city street at night with cars driving on it | 287KB
 c-qx50.jpg | https://images.unsplash.com/photo-1758411898357-39d21d1b599d | White infiniti suv parked in a lot | 388KB
+
+Loaded directly from Unsplash, not stored in site/img (see WEB in build.mjs):
+hero   | https://images.unsplash.com/photo-1649807533255-bbc9c9fb7d77
+truck  | https://images.unsplash.com/photo-1776014303191-2f9291f76c6d
+loader | https://images.unsplash.com/photo-1629807473015-41699c4471b5
+digger | https://images.unsplash.com/photo-1652303713917-2666b8bee507

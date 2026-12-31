@@ -35,7 +35,7 @@ const page = (file, title, jt, desc, body) => writeFileSync(at(`site/${file}.htm
 <meta name="theme-color" content="#f5b700">
 <script>{let l;try{l=localStorage.getItem('site-lang')}catch{}document.documentElement.lang=l||'ja'}</script>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'))}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -57,27 +57,6 @@ ${body}
 </html>
 `);
 
-// ---------- car drawing (side view, facing left); m = where each part travels ----------
-const P = [
-  ['30,70', `<path d="M400 384H700q10-14 24-14h90q14 0 18 14h130v9H832q-4 13-18 13h-90q-14 0-24-13H400z" fill="#9a9c9f"/>`, 760, 424, 'Exhaust', 'マフラー', 1],
-  ['-60,-74', `<g><path d="M292 206h84l14 16v56l-16 12h-84l-12-14v-54z" fill="#abadb0"/><path d="M298 196h72v16h-72z" fill="#f5b700"/><path d="M304 226h60v8h-60zm0 16h60v8h-60z" fill="#7c7e82"/><circle cx="284" cy="266" r="17" fill="#4a4d52"/><circle cx="284" cy="266" r="7" fill="#e6e6e4"/><circle cx="286" cy="230" r="10" fill="#4a4d52"/></g>`, 430, 232, 'Engine', 'エンジン'],
-  ['-60,0', `<path d="M264 232C320 214 390 204 452 202l-3 170h-67c0-56-36-102-82-102-14 0-28 4-38 10l-16-12c12-6 18-18 18-36z" fill="#f5b700"/><path d="M382 372c0-20-4-38-11-54l79-10-1 64z" fill="#cf9a00"/>`, 0],
-  ['-90,-150', `<path d="M178 236c32-30 152-52 268-50l6 14c-72 4-152 14-188 30z" fill="#ffcf40"/><path d="M178 236l86-6c36-16 116-26 188-30l-2-5c-90 4-180 14-272 41z" fill="#cf9a00"/>`, 310, 174, 'Bonnet', 'ボンネット'],
-  ['-125,24', `<path d="M172 262c-16 28-22 68-12 106h62c2-38 18-68 40-82l-12-16z" fill="#f5b700"/><path d="M158 322h72l-7 46h-63c-4-16-4-32-2-46z" fill="#4a4d52"/>`, 196, 398, 'Front bumper', 'バンパー'],
-  ['-140,-36', `<path d="M176 240l86-8c0 20-16 34-36 36l-52-8z" fill="#ffe9a8"/><circle cx="210" cy="250" r="11" fill="#fff"/>`, 196, 222, 'Headlight', 'ヘッドライト'],
-  ['-38,-66', `<path d="M456 190l86-82 14 10-80 74z" fill="#7fb3ba"/>`, 493, 86, 'Windscreen', 'ガラス', 1],
-  ['25,-88', `<path d="M540 100c100-18 260-16 360 4l12 14c-112-20-262-20-364-4z" fill="#ffcf40"/><path d="M548 114c102-16 252-16 364 4l-5-6c-108-18-260-19-364-3z" fill="#cf9a00"/>`, 720, 74, 'Roof', 'ルーフ', 1],
-  ['-14,0', `<path fill-rule="evenodd" d="M454 202l106-90 112-6 8 266H452zM490 196l80-70 90-6 4 74z" fill="#f5b700"/><path d="M490 196l80-70 90-6 4 74z" fill="#7fb3ba" opacity=".85"/><path d="M452 310h226l2 62H452z" fill="#cf9a00"/><path d="M630 222h34v7h-34z" fill="#4a4d52"/><path d="M478 200l-8-20 24-4 6 22z" fill="#4a4d52"/>`, 566, 404, 'Front door', 'フロントドア', 1],
-  ['50,0', `<path d="M676 106c64-2 114 0 144 6l22 88 4 62c-30 20-44 58-46 110H684z" fill="#f5b700"/><path d="M682 120l124 4 18 70H686z" fill="#7fb3ba" opacity=".85"/><path d="M682 310h127c-6 18-9 40-9 62H684z" fill="#cf9a00"/><path d="M790 222h34v7h-34z" fill="#4a4d52"/>`, 0],
-  ['105,0', `<path d="M824 112l88 6c38 32 56 62 64 92l2 90-16 30c-6-36-38-62-82-62-12 0-22 2-30-4l-6-66z" fill="#f5b700"/><path d="M836 128l64 2c24 22 36 42 42 64h-92z" fill="#7fb3ba" opacity=".85"/>`, 0],
-  ['165,-34', `<path d="M950 206l30 4 4 52-26-4z" fill="#ff5a45"/>`, 975, 186, 'Tail lamp', 'テールランプ'],
-  ['145,26', `<path d="M980 268c20 22 20 72 10 104h-46c0-14 6-30 18-42l16-30z" fill="#f5b700"/><path d="M996 326c0 16-2 32-6 46h-46c0-14 6-30 14-38z" fill="#4a4d52"/>`, 975, 400, 'Rear bumper', 'リアバンパー', 1],
-  ...[[300, '-60,74', 1], [880, '105,74', 0]].map(([x, m, l]) => [m, `<circle cx="${x}" cy="350" r="60" fill="#0a0a0a"/><circle cx="${x}" cy="350" r="41" fill="#e6e6e4"/><circle cx="${x}" cy="350" r="34" fill="#4a4d52"/>${[0, 72, 144, 216, 288].map(a => `<path d="M${x - 6} 350l2-36h8l2 36z" fill="#e6e6e4" transform="rotate(${a} ${x} 350)"/>`).join('')}<circle cx="${x}" cy="350" r="9" fill="#e6e6e4"/>`, ...(l ? [x, 442, 'Wheels and tyres', 'ホイール・タイヤ'] : [0])]),
-];
-const label = p => p[2] ? `<g class="lb${p[6] ? ' minor' : ''}"><text class="en" x="${p[2]}" y="${p[3]}">${p[4]}</text><text class="ja" x="${p[2]}" y="${p[3]}">${p[5]}</text></g>` : '';
-const boomCar = `<svg class="car" viewBox="-30 -40 1240 580" role="img" aria-label="エンジン、ボンネット、バンパー、ライト、ドア、ホイール、マフラーに分かれる自動車の図">${P.map(p => `<g data-m="${p[0]}" transform="translate(${p[0]})">${p[1]}${label(p)}</g>`).join('')}</svg>`;
-const whole = P.map(p => p[1]).join('');
-
 // ---------- export map ----------
 const J = [658, 130];
 const D = [[321, 171, 'Dubai', 'ドバイ', -12, -14, 'end'], [259, 288, 'Mombasa', 'モンバサ', -14, 6, 'end'], [224, 392, 'Durban', 'ダーバン', 16, 14, 'start'], [368, 172, 'Karachi', 'カラチ', 10, 26, 'start'], [420, 244, 'Colombo', 'コロンボ', -12, 22, 'end'], [506, 260, 'Port Klang', 'ポートクラン', 6, 28, 'middle'], [799, 419, 'Auckland', 'オークランド', 14, 6, 'start'], [1233, 200, 'Kingston', 'キングストン', 0, 30, 'middle']];
@@ -86,16 +65,15 @@ const map = `<div class="map"><svg viewBox="90 40 1250 410" role="img" aria-labe
   return `<path class="r" pathLength="1" d="${d}" style="animation-delay:${i * .35}s"/><circle class="mv" r="5" fill="#f5b700"><animateMotion dur="7s" begin="${i * .35}s" repeatCount="indefinite" path="${d}" calcMode="spline" keyTimes="0;.35;1" keyPoints="0;1;1" keySplines=".42 0 .58 1;0 0 1 1"/></circle><circle cx="${x}" cy="${y}" r="6" fill="#fff"/><g class="dest" text-anchor="${a}"><text class="en" x="${x + dx}" y="${y + dy}">${e}</text><text class="ja" x="${x + dx}" y="${y + dy}">${j}</text></g>`;
 }).join('')}<circle cx="${J[0]}" cy="${J[1]}" r="11" fill="#f5b700" stroke="#fff" stroke-width="3"/><g><text class="en" x="${J[0] + 20}" y="${J[1] + 7}">Japan</text><text class="ja" x="${J[0] + 20}" y="${J[1] + 7}">日本</text></g></svg></div>`;
 
-// ---------- truck and heavy equipment drawings ----------
-const whl = (x, y, R) => `<circle cx="${x}" cy="${y}" r="${R}" fill="#0a0a0a"/><circle cx="${x}" cy="${y}" r="${R * .58}" fill="#e6e6e4"/><circle cx="${x}" cy="${y}" r="${R * .42}" fill="#4a4d52"/><circle cx="${x}" cy="${y}" r="${R * .14}" fill="#e6e6e4"/>`;
-const DRAW = {
-  truck: `<path d="M56 236H574v18H56z" fill="#4a4d52"/><path d="M190 56H576V232H190z" fill="#e6e6e4"/><path d="M190 206H576V232H190z" fill="#c4c5c5"/><path d="M254 56v176M319 56v176M383 56v176M448 56v176M512 56v176" stroke="#c4c5c5" stroke-width="4"/><path d="M36 252V172l24-70q5-14 20-14h98V252z" fill="#f5b700"/><path d="M36 222H178V252H36z" fill="#cf9a00"/><path d="M62 164l17-48q3-7 10-7h36v55z" fill="#7fb3ba"/><path d="M137 109h28v55h-28z" fill="#7fb3ba"/><path d="M137 176h22v7h-22z" fill="#4a4d52"/><path d="M34 194h22v18H34z" fill="#fff"/><path d="M28 236h30v18H28z" fill="#4a4d52"/>${[104, 440, 512].map(x => whl(x, 258, 33)).join('')}`,
-  loader: `<path d="M330 128H486q20 0 25 20l14 72H330z" fill="#f5b700"/><path d="M330 192H520l5 28H330z" fill="#cf9a00"/><path d="M402 146h76M402 160h80M402 174h84" stroke="#4a4d52" stroke-width="6"/><path d="M456 92h12v38h-12z" fill="#4a4d52"/><path d="M250 128V52q0-10 10-10h82q10 0 12 10l12 76v66H250z" fill="#4a4d52"/><path d="M264 56h34v82h-34zM308 56h32l12 82h-44z" fill="#7fb3ba"/><path d="M176 172h170v52H176z" fill="#cf9a00"/><path d="M262 140L128 196l-14 34 24 8 20-20 122-46z" fill="#f5b700"/><path d="M250 190L150 206" stroke="#abadb0" stroke-width="9"/><path d="M52 160q-4 10-2 22l70 30 18 58-84 14q-44-46-20-118z" fill="#f5b700"/><path d="M34 274l106-6 2 14H30z" fill="#abadb0"/>${whl(222, 232, 58)}${whl(436, 232, 58)}`,
-  digger: `<rect x="262" y="238" width="260" height="52" rx="26" fill="#0a0a0a"/>${[290, 336, 392, 448, 494].map(x => `<circle cx="${x}" cy="264" r="15" fill="#abadb0"/><circle cx="${x}" cy="264" r="6" fill="#4a4d52"/>`).join('')}<path d="M350 222h90v18h-90z" fill="#4a4d52"/><path d="M296 154H520q18 0 18 18v50H296z" fill="#f5b700"/><path d="M296 200H538v22H296z" fill="#cf9a00"/><path d="M452 168h66M452 180h66" stroke="#4a4d52" stroke-width="6"/><path d="M372 160L262 34 128 90" fill="none" stroke="#f5b700" stroke-width="30" stroke-linejoin="round"/><path d="M348 178L280 84M236 32L142 60" stroke="#abadb0" stroke-width="9"/><path d="M130 74L92 214" stroke="#cf9a00" stroke-width="24" stroke-linecap="round"/><path d="M74 200l42 8q18 38-8 72-46 10-72-22l24-8q24 4 26-14z" fill="#f5b700"/><path d="M36 258l-10 14 24-2 6 14 14-10 10 12 14-10 14 6" fill="none" stroke="#abadb0" stroke-width="8"/><path d="M296 222V92q0-12 12-12h58q12 0 14 12l8 130z" fill="#4a4d52"/><path d="M308 94h54l6 68h-60z" fill="#7fb3ba"/>`,
+// ---------- photos loaded from Unsplash (see PHOTO-SOURCES.txt) ----------
+const WEB = {
+  hero: ['photo-1649807533255-bbc9c9fb7d77', '朝日の中の黄色い油圧ショベル'],
+  truck: ['photo-1776014303191-2f9291f76c6d', '駐車場に並ぶ白い小型トラック'],
+  loader: ['photo-1629807473015-41699c4471b5', '土砂を運ぶホイールローダー'],
+  digger: ['photo-1652303713917-2666b8bee507', '工事現場の油圧ショベル'],
 };
-const DN = { truck: ['Truck', 'トラックのイラスト'], loader: ['Wheel loader', 'ホイールローダーのイラスト'], digger: ['Excavator', '油圧ショベルのイラスト'], car: ['Car', '自動車のイラスト'] };
-const drawing = k => `<svg viewBox="${k === 'car' ? '130 70 890 360' : '10 20 580 280'}" ${k === 'car' ? 'preserveAspectRatio="xMidYMax meet" ' : ''}role="img" aria-label="${DN[k][1]}">${k === 'car' ? whole : DRAW[k]}</svg>`;
-const pd = k => `<div class="ph draw">${drawing(k)}</div>`;
+const web = (k, w = 1000, lazy = true, sizes = '(max-width:820px) 100vw, 34vw') => { const u = x => `https://images.unsplash.com/${WEB[k][0]}?auto=format&amp;fit=crop&amp;q=75&amp;w=${x}`; return `<img src="${u(w)}" srcset="${[600, 1000, 1600, 2200].map(x => `${u(x)} ${x}w`).join(', ')}" sizes="${sizes}" alt="${WEB[k][1]}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
+const wph = k => `<div class="ph">${web(k)}</div>`;
 
 // ---------- sample stock: replace with real vehicles ----------
 // [photo, name, type (car | truck | heavy), year, mileage, condition en, condition ja]
@@ -111,7 +89,7 @@ const TYPE = { car: ['Used car', '中古車'], truck: ['Truck', 'トラック'],
 const badge = k => `<span class="st">${t(...TYPE[k])}</span>`;
 const carCard = ([f, n, k, y, km, e, j]) => `<article class="car-c" data-k="${k}"><div class="ph">${img(f, n)}${badge(k)}</div><h3>${t(n, ALT[n] || n)}</h3><dl><dt>${t('Year', '年式')}</dt><dd>${y}</dd><dt>${t('Mileage', '走行距離')}</dt><dd>${km}</dd><dt>${t('Condition', '状態')}</dt><dd>${t(e, j)}</dd></dl><a class="txt" href="contact.html#car-${n.replace(/,/g, '').replace(/ /g, '-')}">${t('Ask for the price', '価格を問い合わせる')}</a></article>`;
 // Shown until real trucks and machines are listed above.
-const askCard = (d, k, e, j, pe, pj) => `<article class="car-c" data-k="${k}"><div class="ph draw">${drawing(d)}${badge(k)}</div><h3>${t(e, j)}</h3><p>${t(pe, pj)}</p><a class="txt" href="contact.html#${k}">${t('Ask about stock', '在庫を問い合わせる')}</a></article>`;
+const askCard = (d, k, e, j, pe, pj) => `<article class="car-c" data-k="${k}"><div class="ph">${web(d)}${badge(k)}</div><h3>${t(e, j)}</h3><p>${t(pe, pj)}</p><a class="txt" href="contact.html#${k}">${t('Ask about stock', '在庫を問い合わせる')}</a></article>`;
 const ASK = [
   askCard('truck', 'truck', 'Trucks', 'トラック', 'Tell us the size, body type and budget you need.', 'サイズ、架装、ご予算をお知らせください。'),
   askCard('loader', 'heavy', 'Wheel loaders', 'ホイールローダー', 'Tell us the maker, model and year you need.', 'ご希望のメーカー、型式、年式をお知らせください。'),
@@ -125,31 +103,25 @@ const head = (en, ja, pe, pj, f, alt, b = '') => `<section class="phead"><div><h
 const cta = (en, ja, b) => `<section class="band sea"><div class="in cta"><h2>${t(en, ja)}</h2><div class="btns">${b}</div></div></section>`;
 
 page('index', 'Used cars, trucks and heavy equipment', '中古車・トラック・重機の販売・輸出', '香川県丸亀市の株式会社ホメールディーヌインターナショナル。中古車、トラック、重機の販売・輸出・買取。廃車も引き取ります。', `
-<section>
-<div class="wipe"><img class="good" src="img/hero-good.jpg" alt="傷のないヘッドライト"><img class="bad" src="img/hero-damaged.jpg" alt="事故で割れたヘッドライトとつぶれたボンネット"><span class="tag l">${t('Scrap cars collected', '廃車引き取り')}</span><span class="tag r">${t('Good cars for sale', '良質中古車')}</span><div class="bar"></div><input type="range" id="wipe" min="0" max="100" value="50" aria-label="廃車と良質車を比較"></div>
-<div class="sea"><div class="hero in"><h1>${t('Used cars, trucks and heavy equipment. Sales and export.', '中古車・トラック・重機の販売と輸出')}</h1>
-<div><p>${t('From Kagawa, Japan, we sell used cars, trucks and heavy equipment, and export them overseas. We also buy vehicles and collect scrap cars.', '香川県から、中古車・トラック・重機を国内で販売し、海外へ輸出しています。買取、廃車の引き取りも承ります。')}</p>
-<div class="btns">${btn('cars.html', 'See stock', '販売車両を見る', 'w')}<a class="txt" href="contact.html">${t('Contact us', 'お問い合わせ')}</a></div></div></div></div>
-</section>
+<section class="lead-in"><div class="tx"><h1>${t('<span>Used cars, trucks</span> <span>and heavy equipment</span>', '<span>中古車・トラック・</span><span>重機の販売と輸出</span>')}</h1>
+<p>${t('Based in Marugame, Kagawa. We sell in Japan and export overseas.', '香川県丸亀市から、国内へ、海外へ。')}</p>
+<div class="btns">${btn('cars.html', 'See stock', '販売車両を見る')}<a class="txt" href="export.html">${t('About export', '海外輸出について')}</a></div></div>
+<div class="im">${web('hero', 1600, false, '(max-width:820px) 100vw, 60vw')}</div></section>
+<div class="call"><div class="in"><p>${t('Buying, selling or scrapping a vehicle? Call or email us.', '購入・買取・廃車のご相談は、お電話またはメールで')}</p><a class="num" href="tel:${C.phone.replace(/-/g, '')}">${esc(C.phone)}</a><a class="btn" href="contact.html">${t('Email us', 'メールで相談する')}</a></div></div>
 
-<section class="band"><div class="in"><h2>${t('What we do', '事業内容')}</h2><div class="svc">
-<a href="cars.html">${ph('c-prado', 'A dark Toyota Land Cruiser Prado parked in Japan')}<h3>${t('Used cars', '中古車')}</h3><p>${t('Everyday cars, SUVs and vans, for sale in Japan and for export.', '乗用車、SUV、バンなど。国内販売にも輸出にも対応します。')}</p></a>
-<a href="cars.html#truck">${pd('truck')}<h3>${t('Trucks', 'トラック')}</h3><p>${t('Used trucks for work, sold in Japan and overseas.', '仕事で使える中古トラックを、国内・海外へ販売します。')}</p></a>
-<a href="cars.html#heavy">${pd('loader')}<h3>${t('Heavy equipment', '重機')}</h3><p>${t('Wheel loaders, excavators and other used machines.', 'ホイールローダー、油圧ショベルなどの中古重機。')}</p></a>
-<a href="export.html">${ph('carrier', 'A car carrier ship at sea')}<h3>${t('Export', '海外輸出')}</h3><p>${t('Cars, trucks and machines shipped from Japan.', '中古車、トラック、重機を日本から世界へ。')}</p></a>
+<section class="band"><div class="in"><h2>${t('What we handle', '取扱車両')}</h2><div class="trio">
+<a href="cars.html#car">${ph('c-prado', 'A dark Toyota Land Cruiser Prado parked in Japan')}<h3>${t('Used cars', '中古車')}</h3><p>${t('Everyday cars, SUVs and vans.', '乗用車、SUV、バンなど。')}</p></a>
+<a href="cars.html#truck">${wph('truck')}<h3>${t('Trucks', 'トラック')}</h3><p>${t('Used trucks for work.', '仕事で使える中古トラック。')}</p></a>
+<a href="cars.html#heavy">${wph('loader')}<h3>${t('Heavy equipment', '重機')}</h3><p>${t('Wheel loaders, excavators and more.', 'ホイールローダー、油圧ショベルなど。')}</p></a>
 </div></div></section>
 
-<section class="boom sea"><div class="pin"><div class="hd in" style="width:100%"><h2>${t('We tell you its condition, part by part', '細部まで、状態をお伝えします')}</h2><p>${t('Engine, body, wheels: we describe the vehicle with photos before you buy.', 'エンジン、外装、足回りなど、ご購入前に写真と説明で車両の状態をご案内します。')}</p></div>${boomCar}<ul class="plist">${P.filter(p => p[2]).map(p => `<li>${t(p[4], p[5])}</li>`).join('')}</ul></div></section>
+<section class="band sea"><div class="in"><div class="two"><h2>${t('Export from Japan to ports worldwide', '日本から、世界の港へ')}</h2><div><p>${t('Tell us your port and the vehicle you need. We quote it together with shipping.', 'ご希望の港と車両をお知らせください。輸送費を含めてお見積りします。')}</p><div class="btns">${btn('export.html', 'About export', '海外輸出について', 'w')}</div></div></div>${map}<p class="note">${t('Example routes. Ask us about shipping to your port.', '航路は一例です。ご希望の港についてはお問い合わせください。')}</p></div></section>
 
-<section class="band"><div class="in"><div class="cta"><h2>${t('Stock', '販売車両')}</h2><a class="txt" href="cars.html">${t('See all stock', 'すべての車両を見る')}</a></div><div class="cars">${carCard(CARS[0])}${ASK[0]}${ASK[2]}</div>${sampleNote}</div></section>
+<section class="band"><div class="in"><div class="cta"><h2>${t('Stock', '販売車両')}</h2><a class="txt" href="cars.html">${t('See all stock', 'すべての車両を見る')}</a></div><div class="cars">${carCard(CARS[0])}${carCard(CARS[5])}${ASK[2]}</div>${sampleNote}</div></section>
 
-<section class="band sea"><div class="in"><div class="two"><h2>${t('From Japan to ports around the world', '日本から、世界の港へ')}</h2><div><p>${t('Tell us your port and the vehicle you need. We quote it together with shipping.', 'ご希望の港と車両をお知らせください。輸送費を含めてお見積りします。')}</p><div class="btns">${btn('export.html', 'About export', '海外輸出について', 'w')}</div></div></div>${map}<p class="note">${t('Example routes. Ask us about shipping to your port.', '航路は一例です。ご希望の港についてはお問い合わせください。')}</p></div></section>
+<section class="split"><div class="im">${img('towed', 'A red car with rear damage on a flatbed truck')}</div><div class="tx"><h2>${t('We also buy vehicles and collect scrap cars', '買取、廃車の引き取りも')}</h2><p class="lead">${t('Cars, trucks and heavy equipment, including vehicles that no longer run. Send photos and we will reply with an offer.', '中古車、トラック、重機。動かない車両もご相談ください。写真をもとに査定額をご連絡します。')}</p><div class="btns">${btn('sell.html', 'How selling works', '買取・廃車について')}</div></div></section>
 
-<section class="band"><div class="in"><h2>${t('Selling or scrapping a vehicle', '買取・廃車引き取りの流れ')}</h2>${steps([
-  ['Contact us', 'お問い合わせ', 'Tell us the model, year and condition.', '車種、年式、状態をお知らせください。'],
-  ['Get an offer', '査定額のご提示', 'We review the vehicle and reply with a price.', '内容を確認し、買取価格をご連絡します。'],
-  ['Hand it over', '車両の引き渡し', 'We agree a time and arrange collection.', '日程を調整し、引き取りを手配します。'],
-  ['Get paid', 'お支払い', 'We check the documents and complete payment.', '書類を確認のうえ、お支払いします。']])}<p style="margin-top:28px"><a class="txt" href="sell.html">${t('More about selling to us', '買取・廃車について詳しく')}</a></p></div></section>
+<section class="band"><div class="in two"><div><h2>${t('Company', '会社情報')}</h2><p class="lead">${t('A licensed used vehicle dealer in Kagawa, Japan.', '香川県公安委員会の許可を受けた古物商です。')}</p><p style="margin-top:16px"><a class="txt" href="company.html">${t('Company profile', '会社概要を見る')}</a></p></div><table class="prof">${[['Company name', '会社名', name], ['Office', '本社', t(C.address.en, nb(C.address.ja))], ['Factory', '工場', t(C.factory.address.en, nb(C.factory.address.ja))], ['Used goods dealer licence', '古物商許可番号', val(C.licenceUsedGoods)]].map(([e, j, v]) => `<tr><th scope="row">${t(e, j)}</th><td>${v}</td></tr>`).join('')}</table></div></section>
 ${cta('Looking for a car, truck or machine?', '中古車・トラック・重機をお探しですか？', btn('contact.html', 'Contact us', 'お問い合わせ', 'w'))}`);
 
 page('cars', 'Stock', '販売車両（中古車・トラック・重機）', '中古車、トラック、重機の販売。国内販売・海外輸出に対応します。', `
@@ -159,7 +131,7 @@ ${cta('Not seeing what you want? Tell us and we will look for it.', 'ご希望�
 
 page('export', 'Export', '海外輸出', '日本の中古車、トラック、重機の海外輸出。ご依頼から船積み、書類送付までの流れをご案内します。', `
 ${head('From Japan to the world', '日本の中古車・トラック・重機を、世界へ', 'Tell us the vehicle you need and your destination port.', 'ご希望の車両と仕向港をお知らせください。', 'ship-top', 'A container ship being loaded, seen from above', btn('contact.html#export', 'Ask about export', '輸出について相談する', 'w'))}
-<section class="band sea"><div class="in"><h2>${t('What we export', '輸出できる車両')}</h2><div class="cuts">${[['car', 'Used cars', '中古車', 'Everyday cars, SUVs and vans.', '乗用車、SUV、バンなど。'], ['truck', 'Trucks', 'トラック', 'Tell us the size and body type.', 'サイズと架装をお知らせください。'], ['digger', 'Heavy equipment', '重機', 'Excavators, wheel loaders and more.', '油圧ショベル、ホイールローダーなど。']].map(([k, e, j, pe, pj]) => `<div>${drawing(k)}<h3>${t(e, j)}</h3><p>${t(pe, pj)}</p></div>`).join('')}</div></div></section>
+<section class="band sea"><div class="in"><h2>${t('What we export', '輸出できる車両')}</h2><div class="pcs">${[['car', 'Used cars', '中古車', 'Everyday cars, SUVs and vans.', '乗用車、SUV、バンなど。'], ['truck', 'Trucks', 'トラック', 'Tell us the size and body type.', 'サイズと架装をお知らせください。'], ['digger', 'Heavy equipment', '重機', 'Excavators, wheel loaders and more.', '油圧ショベル、ホイールローダーなど。']].map(([k, e, j, pe, pj]) => `<div>${k === 'car' ? ph('c-lc200', 'Toyota Land Cruiser 200') : wph(k)}<h3>${t(e, j)}</h3><p>${t(pe, pj)}</p></div>`).join('')}</div></div></section>
 <section class="band"><div class="in"><h2>${t('How export works', '輸出の流れ')}</h2>${steps([
   ['Your request', 'ご依頼', 'Vehicle, destination port and quantity.', '車両、仕向港、台数をお知らせください。'],
   ['Quote and photos', 'お見積り・写真', 'We confirm the vehicle, its condition and shipping cost.', '現車の状態と輸送費をご案内します。'],
