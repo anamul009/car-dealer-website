@@ -15,27 +15,6 @@ addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
 $$('.nav a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 matchMedia('(min-width:1021px)').addEventListener('change',()=>menu(false));
 
-// hero wipe
-const w=$('.wipe');
-if(w)$('input',w).addEventListener('input',e=>{w.classList.add('touched');w.style.setProperty('--x',e.target.value+'%')});
-
-// car comes apart with scroll
-const boom=$('.boom');
-if(boom){
-  const parts=$$('[data-m]',boom).map(g=>[g,...g.dataset.m.split(',').map(Number)]),labels=$$('.lb',boom);
-  const still=matchMedia('(prefers-reduced-motion:reduce)');
-  let due=false;
-  const draw=()=>{due=false;
-    const r=boom.getBoundingClientRect(),run=Math.max(1,r.height-innerHeight);
-    let p=still.matches?1:Math.min(1,Math.max(0,(-r.top+innerHeight*.12)/(run*.75)));
-    p=p*p*(3-2*p);
-    for(const [g,x,y] of parts)g.setAttribute('transform',`translate(${x*p} ${y*p})`);
-    for(const l of labels)l.style.opacity=Math.max(0,p*3-2);
-  };
-  const ask=()=>{if(!due){due=true;requestAnimationFrame(draw)}};
-  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
-}
-
 // stock filter
 $$('.flt button').forEach(x=>x.onclick=()=>{
   const go=()=>{$$('.flt button').forEach(y=>y.setAttribute('aria-pressed',y===x));$$('.car-c').forEach(c=>c.hidden=x.dataset.f!=='all'&&c.dataset.k!==x.dataset.f)};
