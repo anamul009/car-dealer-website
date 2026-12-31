@@ -3,9 +3,9 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},load=k=>{try{return localStorage.getItem(k)}catch{return null}};
 
 // language
-const lang=l=>{root.lang=l;save('lang',l);$('.lang').textContent=l==='ja'?'English':'日本語'};
+const lang=l=>{root.lang=l;$('.lang').textContent=l==='ja'?'English':'日本語'};
 lang(root.lang);
-$('.lang').onclick=()=>lang(root.lang==='ja'?'en':'ja');
+$('.lang').onclick=()=>{lang(root.lang==='ja'?'en':'ja');save('site-lang',root.lang)};
 
 // mobile menu
 const top=$('.top'),b=$('.burger');
@@ -60,7 +60,7 @@ if(f){
     if(f.dataset.endpoint){
       try{const r=await fetch(f.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(F.map(x=>[x.id,x.value])))});
         if(!r.ok)throw 0;f.reset();save('enquiry','{}');say('sent')}catch{say('fail')}
-    }else if(f.dataset.email){say('mail');location.href=`mailto:${f.dataset.email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`}
+    }else if(f.dataset.email){say('mail');location.href=`mailto:${f.dataset.email}?subject=${encodeURIComponent('ウェブサイトからのお問い合わせ')}&body=${encodeURIComponent(body)}`}
     else say('none');
   });
   $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out pre').textContent);$('#copy').textContent='✓'}catch{getSelection().selectAllChildren($('#out pre'))}};
